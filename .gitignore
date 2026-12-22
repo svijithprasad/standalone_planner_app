@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+relay_control_plane.db
+__pycache__/
+*.pyc
+.vercel

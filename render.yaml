@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexplan-blind-relay
+    runtime: docker
+    dockerfilePath: ./relay_server/Dockerfile
+    dockerContext: ./relay_server
+    plan: free
+    healthCheckPath: /relay/health
+    envVars:
+      - key: INEXO_JWT_SECRET
+        generateValue: true
+      - key: INEXO_CLOUD_GRANT_SECRET
+        value: inexo-saas-dev-grant-secret-change-in-prod
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: ALLOW_UNREGISTERED_GATEWAYS
+        value: "0"
+      - key: ENABLE_BLIND_INSPECTOR
+        value: "0"
